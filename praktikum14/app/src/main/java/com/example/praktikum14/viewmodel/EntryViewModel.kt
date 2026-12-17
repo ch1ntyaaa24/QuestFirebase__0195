@@ -1,5 +1,14 @@
 package com.example.praktikum14.viewmodel
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import com.example.praktikum14.modeldata.DetailSiswa
+import com.example.praktikum14.modeldata.UIStateSiswa
+import com.example.praktikum14.modeldata.toDataSiswa
+import com.example.praktikum14.repositori.RepositorySiswa
+
 class EntryViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel() {
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
@@ -11,13 +20,5 @@ class EntryViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel()
         }
     }
 
-    fun updateUiState(detailSiswa: DetailSiswa) {
-        uiStateSiswa =
-            UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
-    }
-    suspend fun addSiswa() {
-        if (validasiInput()) {
-            repositorySiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
-        }
-    }
+
 }
