@@ -1,4 +1,4 @@
-package com.example.ternaku
+package com.example.ucp2
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

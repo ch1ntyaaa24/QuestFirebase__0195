@@ -14,6 +14,9 @@ import com.example.ucp2.model.Katalog
 import com.example.ucp2.viewmodel.KatalogViewModel
 import com.example.ucp2.viewmodel.UiState
 
+private fun String.isHurufDanSpasi(): Boolean =
+    isNotEmpty() && all { it.isLetter() || it.isWhitespace() }
+
 /** id == null -> mode Tambah, id != null -> mode Edit */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,14 +76,22 @@ fun KatalogFormScreen(
         ) {
             OutlinedTextField(
                 value = nama,
-                onValueChange = { nama = it },
+                onValueChange = { input ->
+                    nama = input.filter { it.isLetter() || it.isWhitespace() }
+                },
                 label = { Text("Nama") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
                 value = jenis,
-                onValueChange = { jenis = it },
+                onValueChange = { input ->
+                    jenis = input.filter { it.isLetter() || it.isWhitespace() }
+                },
                 label = { Text("Jenis") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
@@ -108,9 +119,19 @@ fun KatalogFormScreen(
                 enabled = !saving,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
+                    val namaTrim = nama.trim()
+                    val jenisTrim = jenis.trim()
+                    val hargaAngka = harga.toDoubleOrNull()
                     val stokAngka = stok.toIntOrNull()
-                    if (nama.isBlank() || jenis.isBlank() || harga.isBlank() || stok.isBlank()) {
+
+                    if (namaTrim.isEmpty() || jenisTrim.isEmpty() || harga.isBlank() || stok.isBlank()) {
                         error = "Nama, jenis, harga, dan stok wajib diisi"
+                    } else if (!namaTrim.isHurufDanSpasi()) {
+                        error = "Nama hanya boleh berisi huruf dan spasi"
+                    } else if (!jenisTrim.isHurufDanSpasi()) {
+                        error = "Jenis hanya boleh berisi huruf dan spasi"
+                    } else if (hargaAngka == null) {
+                        error = "Harga tidak valid"
                     } else if (stokAngka == null) {
                         error = "Stok terlalu besar"
                     } else {
@@ -118,9 +139,9 @@ fun KatalogFormScreen(
                         vm.save(
                             id,
                             Katalog(
-                                nama = nama.trim(),
-                                jenis = jenis.trim(),
-                                harga = harga.toDouble(),
+                                nama = namaTrim,
+                                jenis = jenisTrim,
+                                harga = hargaAngka,
                                 stok = stokAngka,
                                 deskripsi = deskripsi.trim().ifBlank { null }
                             ),

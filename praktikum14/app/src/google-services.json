@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1072006396691",
+    "project_id": "kotlinfirebase-ad497",
+    "storage_bucket": "kotlinfirebase-ad497.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1072006396691:android:8cbfe01bb4af7f9762b8e6",
+        "android_client_info": {
+          "package_name": "com.example.praktikum14"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_MWZoAOhgsZJvQh1Nd-0OICjDoUnMRYg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

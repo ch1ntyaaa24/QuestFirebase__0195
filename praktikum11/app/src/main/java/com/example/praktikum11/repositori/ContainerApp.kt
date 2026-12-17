@@ -1,7 +1,7 @@
 package com.example.praktikum11.repositori
 
 import android.app.Application
-import com.example.mydatasiswa.apiservice.ServiceApiSiswa
+import com.example.praktikum11.apiservice.ServiceApiSiswa
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -14,14 +14,15 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp {
-    private val baseurl = "http://10.0.2.2/umyTI/"
+    private val baseurl = "http:// 172.20.10.6/umyTI/"
 
-    // val logging = HttpLoggingInterceptor().apply {
-    //     level = HttpLoggingInterceptor.Level.BODY
-    // }
-    // val klien = OkHttpClient.Builder()
-    //     .addInterceptor(logging)
-    //     .build()
+    val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+
+    val klien = OkHttpClient.Builder()
+        .addInterceptor(logging)
+        .build()
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseurl)
@@ -29,10 +30,10 @@ class DefaultContainerApp : ContainerApp {
             Json {
                 ignoreUnknownKeys = true
                 prettyPrint = true
-                isLenient = true
-            }.asConverterFactory("application/json".toMediaType())
+                isLenient = true }.
+            asConverterFactory("application/json".toMediaType())
         )
-        // .client(klien)
+        .client(klien)
         .build()
 
     private val retrofitService: ServiceApiSiswa by lazy {
